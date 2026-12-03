@@ -1,0 +1,4 @@
+# Keep local credentials private; commit only the safe template.
+.env
+.env.*
+!.env.example
