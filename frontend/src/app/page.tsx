@@ -1,4 +1,4 @@
-import { loadEplSnapshot } from '@/lib/epl/loader';
+import { loadLiveEplSnapshot } from '@/lib/epl/liveProvider';
 import { DemoBanner } from '@/components/studio/DemoBanner';
 import { UnavailableState } from '@/components/studio/UnavailableState';
 import { StudioNav } from '@/components/studio/StudioNav';
@@ -24,7 +24,7 @@ export default async function HomePage({ searchParams }: PageProps) {
   const resolvedParams = await searchParams;
   const allowDemo = resolvedParams?.demo === 'true';
 
-  const { snapshot, status, isStale, isDemo, error } = loadEplSnapshot({
+  const { snapshot, status, isStale, isDemo, error } = await loadLiveEplSnapshot({
     allowDemo,
   });
 

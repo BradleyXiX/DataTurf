@@ -4,7 +4,7 @@ import { DemoBanner } from '@/components/studio/DemoBanner';
 import { UnavailableState } from '@/components/studio/UnavailableState';
 import { StudioNav } from '@/components/studio/StudioNav';
 import { CompareLauncher } from '@/components/studio/CompareLauncher';
-import { loadEplSnapshot } from '@/lib/epl/loader';
+import { loadLiveEplSnapshot } from '@/lib/epl/liveProvider';
 import { compareClubs, type VenueFilter } from '@/lib/epl/metrics';
 import type { EplMatch, EplTeam, MetricResult, TeamMetrics } from '@/lib/epl/types';
 
@@ -146,9 +146,13 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
   const leftId = typeof resolvedParams?.left === 'string' && resolvedParams.left ? resolvedParams.left : 'liverpool';
   const rightId = typeof resolvedParams?.right === 'string' && resolvedParams.right ? resolvedParams.right : 'arsenal';
   const venue: VenueFilter = resolvedParams?.venue === 'home' || resolvedParams?.venue === 'away' ? resolvedParams.venue : 'all';
-  const { snapshot, status, isDemo, error } = loadEplSnapshot({ allowDemo });
+  const { snapshot, status, isDemo, error } = await loadLiveEplSnapshot({ allowDemo });
 
-  const pair = new URLSearchParams({ season: '2024', left: leftId, right: rightId });
+  const pair = new URLSearchParams({
+    season: String(snapshot?.season.startYear ?? 2026),
+    left: leftId,
+    right: rightId,
+  });
   const comparisonUrl = `/compare?${pair}&venue=`;
   const demoUrl = `${comparisonUrl}${venue}&demo=true`;
   const isReady = snapshot && status === 'ready';

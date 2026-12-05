@@ -4,7 +4,7 @@ import { DemoBanner } from '@/components/studio/DemoBanner';
 import { StudioNav } from '@/components/studio/StudioNav';
 import { UnavailableState } from '@/components/studio/UnavailableState';
 import { VenueLinkStatus } from '@/components/studio/VenueLinkStatus';
-import { loadEplSnapshot } from '@/lib/epl/loader';
+import { loadLiveEplSnapshot } from '@/lib/epl/liveProvider';
 import { getTeamMetrics, type VenueFilter } from '@/lib/epl/metrics';
 import type { EplMatch, EplTeam } from '@/lib/epl/types';
 import styles from './club.module.css';
@@ -66,7 +66,7 @@ export default async function ClubPage({ params, searchParams }: ClubPageProps) 
   const allowDemo = query?.demo === 'true';
   const venue: VenueFilter = query?.venue === 'home' || query?.venue === 'away' ? query.venue : 'all';
   const venueLabel = venues.find(({ value }) => value === venue)?.description;
-  const { snapshot, status, isDemo, error } = loadEplSnapshot({ allowDemo });
+  const { snapshot, status, isDemo, error } = await loadLiveEplSnapshot({ allowDemo });
   const ready = snapshot !== null && status === 'ready';
   const team = ready && Object.hasOwn(snapshot.teams, clubId) ? snapshot.teams[clubId] : null;
   const metrics = ready && team ? getTeamMetrics(snapshot, team.id, venue) : null;
